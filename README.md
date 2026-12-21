@@ -23,6 +23,7 @@ Le fichier principal est **[`mots.md`](mots.md)** : un seul tableau Markdown, un
 | **Concret** | `oui`, `non` | `oui` pour ce qui se voit, se touche, se dessine ou se mime facilement (*chaise*, *nager*, *rouge*) ; `non` pour les notions abstraites (*justice*, *jalousie*, *réfléchir*). |
 | **Fréquence** | `très courant`, `courant`, `moins courant`, `rare` | Fréquence d'usage approximative dans la langue de tous les jours. |
 | **Curation** | étiquettes, vide si rien à signaler | Voir ci-dessous. |
+| **Homophones** | `oui`, `non` | `oui` si le mot se prononce comme un autre mot français écrit différemment : *chant* / *champ*, *vers* / *verre* / *vert*, *mère* / *mer* / *maire*. L'autre mot peut être une forme conjuguée ou accordée (*pain* / *peint*, *nez* / *né*). Utile pour éviter les mots ambigus quand le mot est lu à voix haute. Les mots qui ont plusieurs sens pour une même orthographe (*avocat*) ne sont pas des homophones : ils sont signalés par `plusieurs sens` dans la colonne Curation. |
 
 ### Étiquettes de la colonne *Curation*
 
@@ -40,8 +41,10 @@ Le fichier principal est **[`mots.md`](mots.md)** : un seul tableau Markdown, un
 
 > « Donne-moi 5 mots de la catégorie Justice et droit, type nom, fréquence courant ou très courant. »
 
+> « Tire 10 mots sans homophones, pour les lire à voix haute. »
+
 ## Méthode et limites
 
-La liste a été constituée et qualifiée à la main, à l'aide d'un assistant IA, à partir de connaissances générales sur le vocabulaire français et son acquisition. **Les âges et les fréquences sont des estimations raisonnées, pas des mesures** issues d'un corpus ou d'une étude. Ils donnent un ordre de grandeur fiable pour trier les mots, mais certaines valeurs méritent sûrement d'être ajustées à l'usage.
+La liste a été constituée et qualifiée à la main, à l'aide d'un assistant IA, à partir de connaissances générales sur le vocabulaire français et son acquisition. **Les âges, les fréquences et les homophones sont des estimations raisonnées, pas des mesures** issues d'un corpus ou d'une étude. Ils donnent un ordre de grandeur fiable pour trier les mots, mais certaines valeurs méritent sûrement d'être ajustées à l'usage.
 
 Les contributions et corrections sont les bienvenues.

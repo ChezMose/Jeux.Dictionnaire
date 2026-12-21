@@ -1,6 +1,6 @@
 # Jeux.Dictionnaire
 
-Une liste d'environ 3000 mots français, qualifiés pour être tirés au hasard dans des jeux : faire deviner un mot avec des indices (type Taboo, Time's Up, Codenames), chercher des mots proches, mimer, dessiner…
+Une liste de plus de 5000 mots français, qualifiés pour être tirés au hasard dans des jeux : faire deviner un mot avec des indices (type Taboo, Time's Up, Codenames), chercher des mots proches, mimer, dessiner…
 
 Le fichier principal est **[`mots.md`](mots.md)** : un seul tableau Markdown, une ligne par mot, trié par ordre alphabétique. Le format est pensé pour être lu par un humain comme par un LLM, qui peut piocher dedans ou filtrer selon les colonnes.
 

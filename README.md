@@ -35,6 +35,10 @@ Le fichier principal est **[`mots.md`](mots.md)** : un seul tableau Markdown, un
 | `sensible` | Sujet délicat (violence, drogue, discriminations, maladie grave…). À exclure selon le public. |
 | `à vérifier (type)` | Le mot s'emploie couramment comme nom **et** comme adjectif dans un sens proche (*malade*, *riche*, *pauvre*…). Une seule nature a été retenue, à confirmer. |
 
+## Mots bannis
+
+L'app [Générateur de mot](https://github.com/ChezMose/Jeux.GenerateurDeMot) permet de bannir un mot, puis d'envoyer la liste ici. L'envoi ouvre une issue « Mots bannis », et un [workflow](.github/workflows/mots-bannis.yml) crée une PR qui supprime ces mots de `mots.md`. Rien n'est supprimé tant que la PR n'est pas fusionnée.
+
 ## Exemples d'utilisation avec un LLM
 
 > « Pioche 10 mots dans `mots.md` avec un âge min de 8 ou moins, concrets, sans étiquette dans la colonne Curation. »

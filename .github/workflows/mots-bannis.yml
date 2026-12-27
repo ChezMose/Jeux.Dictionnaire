@@ -1,0 +1,53 @@
+# L'app Générateur de mot envoie les mots bannis dans une issue « Mots bannis ».
+# Ce workflow en fait une PR qui les supprime de mots.md. Rien n'est supprimé sans fusionner la PR.
+#
+# Réglage nécessaire : Settings → Actions → General → « Allow GitHub Actions to create and approve pull requests ».
+# Sans lui, la branche est quand même poussée et un commentaire donne le lien pour ouvrir la PR à la main.
+name: Mots bannis
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  pull-request:
+    if: startsWith(github.event.issue.title, 'Mots bannis')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Créer la PR
+        env:
+          # Texte libre écrit par n'importe qui : passé par l'environnement, jamais inséré dans le script.
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          description="$RUNNER_TEMP/description.md"
+          count=$(python3 .github/scripts/mots_bannis.py mots.md "$description")
+          if [ "$count" -eq 0 ]; then
+            gh issue comment "$ISSUE_NUMBER" --body "Aucun de ces mots n'est dans le dictionnaire : rien à supprimer."
+            gh issue close "$ISSUE_NUMBER"
+            exit 0
+          fi
+
+          branch="mots-bannis-$ISSUE_NUMBER"
+          title="Supprimer des mots bannis ($count)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "$title" -- mots.md
+          git push origin "$branch"
+
+          if ! gh pr create --base main --head "$branch" --title "$title" --body-file "$description"; then
+            url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+            gh issue comment "$ISSUE_NUMBER" --body "La branche est prête, mais GitHub Actions n'a pas le droit de créer la PR. [Ouvrir la PR à la main]($url)"
+            echo "::error::PR non créée : voir le réglage indiqué en tête de ce workflow."
+            exit 1
+          fi

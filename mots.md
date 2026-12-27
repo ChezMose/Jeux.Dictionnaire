@@ -1,6 +1,6 @@
 # Dictionnaire de mots pour les jeux
 
-5235 mots français (noms communs, adjectifs, verbes). Voir le [README](README.md) pour la signification des colonnes.
+Plus de 5000 mots français (noms communs, adjectifs, verbes). Voir le [README](README.md) pour la signification des colonnes.
 
 | Mot | Type | Âge min | Catégorie | Concret | Fréquence | Curation | Homophones |
 |---|---|---|---|---|---|---|---|
